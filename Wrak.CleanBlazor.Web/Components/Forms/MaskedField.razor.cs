@@ -86,6 +86,9 @@ public abstract class MaskedFieldBase<T> : ComponentBase, IDisposable
     {
         Value = ConvertMaskedValue(maskedValue);
         await OnValueUpdated(Value);
+
+        // JS-driven edits bypass MudBlazor's input path, so this is the only
+        // re-validation after a masked edit (shows no errors until the first submit attempt)
         if (_form != null) await _form.ValidateAsync();
 
         StateHasChanged();

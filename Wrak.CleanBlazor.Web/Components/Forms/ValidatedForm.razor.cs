@@ -23,6 +23,7 @@ public partial class ValidatedForm<TModel> where TModel : class
 
     private MudForm _form = default!;
     private IValidateModel<TModel> _validator = default!;
+    private bool _submitAttempted;
 
     protected override void OnParametersSet()
     {
@@ -30,20 +31,32 @@ public partial class ValidatedForm<TModel> where TModel : class
         EnsureValidatorNotNull();
     }
 
+    private async Task<IEnumerable<string>> ValidateProperty(object model, string property)
+    {
+        // no errors are shown until the first submit attempt
+        return _submitAttempted ? await _validator.ValidateModel(model, property) : [];
+    }
+
+    private async Task OnFieldChanged()
+    {
+        // after the first submit attempt, fields re-validate live as they change
+        if (!_submitAttempted) return;
+
+        // re-validate the whole form (cross-field rules) once a submit has been attempted
+        await _form.ValidateAsync();
+    }
+
     private async Task Cancel() => await Cancelled.InvokeAsync();
 
     protected async Task Submit()
     {
+        _submitAttempted = true;
         await _form.ValidateAsync();
 
         if (_form.IsValid)
             await Submitted.InvokeAsync();
         else
         {
-            // TODO: if possible, set focus to the first invalid field
-            // Not sure how to do this with MudBlazor yet. Might
-            // need to use JavaScript interop.
-
             // TODO: log validation errors to app insights?
             return;
         }
