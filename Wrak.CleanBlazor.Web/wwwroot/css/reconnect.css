@@ -10,7 +10,8 @@
 }
 
 #components-reconnect-modal {
-    background-color: white;
+    background-color: var(--mud-palette-surface, #ffffff);
+    color: var(--mud-palette-text-primary, #0f172a);
     width: 18rem;
     margin: 20vh auto;
     padding: 1.3rem;
@@ -134,3 +135,15 @@
         opacity: 0;
     }
 }
+
+/* Dark mode refinements */
+.mud-theme-dark #components-reconnect-modal {
+    background-color: var(--mud-palette-surface, #1e293b);
+    color: var(--mud-palette-text-primary, #e2e8f0);
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+}
+
+    .mud-theme-dark #components-reconnect-modal::backdrop {
+        background-color: rgba(2, 6, 23, 0.72);
+        backdrop-filter: blur(2px);
+    }

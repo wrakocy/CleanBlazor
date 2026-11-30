@@ -9,12 +9,16 @@ public partial class MainLayout : LayoutComponentBase, IBrowserViewportObserver,
     [Inject] private IAppIdentity _appId { get; set; } = default!;
     [Inject] private IAppEnvironment _appEnv { get; set; } = default!;
     [Inject] private IBrowserViewportService _viewportService { get; set; } = default!;
+    [Inject] private ILocalStorageService _localStorage { get; set; } = default!;
 
     public Guid Id => _observerId;
 
     private IUserContext? _userContext;
     private MudTheme _theme = default!;
     private bool _drawerOpen = false; // Default to closed.
+    private bool _isDarkMode = false; // Default to light mode.
+
+    private static readonly string _darkModeKey = "main-layout.dark-mode";
     private Guid _observerId;
     private Breakpoint _currentBreakpoint = Breakpoint.None;
 
@@ -31,6 +35,34 @@ public partial class MainLayout : LayoutComponentBase, IBrowserViewportObserver,
         InitializeAppTheme();
 
         await InitializeViewportObserving();
+    }
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (firstRender)
+        {
+            // Restore the user's theme preference after the first render,
+            // once JS interop is available (it isn't during prerendering).
+            await RestoreThemeModeFromStorage();
+        }
+
+        await base.OnAfterRenderAsync(firstRender);
+    }
+
+    private async Task RestoreThemeModeFromStorage()
+    {
+        var storedDarkMode = await _localStorage.GetAsync<bool>(_darkModeKey);
+        if (storedDarkMode != _isDarkMode)
+        {
+            _isDarkMode = storedDarkMode;
+            StateHasChanged(); // only re-render if the value actually differs from the default
+        }
+    }
+
+    private async Task OnDarkModeToggle()
+    {
+        _isDarkMode = !_isDarkMode;
+        await _localStorage.SetAsync(_darkModeKey, _isDarkMode);
     }
 
     private async Task InitializeUserContext()
@@ -71,6 +103,47 @@ public partial class MainLayout : LayoutComponentBase, IBrowserViewportObserver,
                 Warning = "#f59e0b",           // Tailwind amber-500 (attention / caution)
                 Error = "#dc2626",             // Tailwind red-600 (error / destructive)
                 Info = "#5b8df0",              // Soft vivid blue (status/info indicators)
+            },
+
+            PaletteDark = new PaletteDark
+            {
+                Primary = "#60a5fa",            // Tailwind blue-400 — brighter for dark backgrounds
+                Secondary = "#94a3b8",          // Tailwind slate-400 — neutral secondary accent
+
+                Background = "#0f172a",         // Tailwind slate-900 — main app background
+                Surface = "#1e293b",            // Tailwind slate-800 — cards, panels, dialogs
+
+                AppbarBackground = "#16213d",   // Same brand navy as light mode
+                AppbarText = "#e2e8f0",         // Soft gray-blue text
+
+                DrawerBackground = "#172033",   // Custom dark slate — subtle contrast from page background
+                DrawerText = "#cbd5e1",         // Tailwind slate-300 — readable but not harsh
+                DrawerIcon = "#94a3b8",         // Tailwind slate-400 — muted icon color
+
+                TextPrimary = "#e2e8f0",        // Tailwind slate-200 — softer primary text
+                TextSecondary = "#94a3b8",      // Tailwind slate-400 — muted secondary text
+
+                ActionDefault = "#cbd5e1",      // Default icon/button color
+                ActionDisabled = "#64748b",     // Tailwind slate-500 — subdued disabled state
+
+                Divider = "#334155",            // Tailwind slate-700
+                TableLines = "#334155",         // Table row separators
+                LinesDefault = "#334155",       // General border lines
+                LinesInputs = "#475569",        // Input/search outlines — slightly stronger
+
+                // Semantic accent colors tuned for dark mode
+                Success = "#16a34a",            // Tailwind green-600
+                Warning = "#d97706",            // Tailwind amber-600
+                Error = "#dc2626",              // Tailwind red-600
+                Info = "#3b82f6",               // Tailwind blue-500
+
+                // Data grid / table tuning
+                TableStriped = "#243044",
+                TableHover = "#2b3a52",
+
+                // Overlay colors for modals, popovers, and drawers
+                OverlayDark = "rgba(2, 6, 23, 0.72)",    // slate-950 with transparency
+                OverlayLight = "rgba(15, 23, 42, 0.45)", // softer dark overlay
             },
 
             LayoutProperties = new LayoutProperties()

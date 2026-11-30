@@ -5,8 +5,9 @@
 @using Wrak.CleanBlazor.Web.Components.Layouts
 @using Wrak.CleanBlazor.Web.Components.Pages.Root.Error;
 
+<CascadingValue Value="_isDarkMode" IsFixed="false">
 <CascadingValue Value="_currentBreakpoint" IsFixed="false">
-    <MudThemeProvider Theme="_theme" IsDarkMode="false" />
+    <MudThemeProvider Theme="_theme" IsDarkMode="_isDarkMode" />
     <MudDialogProvider />
     <MudSnackbarProvider />
 
@@ -34,6 +35,7 @@
                 <MudIconButton Icon="@AppConstants.Icons.Services" Color="Color.Inherit" Href="/services" title="Services" Size="Size.Small" Target="_blank" Class="d-sm-inline d-none" />
             }
 
+            <MudIconButton Icon="@(_isDarkMode ? AppConstants.Icons.DarkMode : AppConstants.Icons.LightMode)" Color="Color.Inherit" OnClick="@OnDarkModeToggle" Edge="Edge.End" title="Toggle Light/Dark Mode" Class="ms-4" />
             <MudIconButton Icon="@AppConstants.Icons.About" Color="Color.Inherit" Href="/about" Edge="Edge.End" title="About" Size="Size.Small" Class="ms-4" />
             <MudIconButton Icon="@AppConstants.Icons.Logout" Color="Color.Inherit" Href="/signout" Edge="Edge.End" title="Logout" Size="Size.Small" />
         </MudAppBar>
@@ -67,4 +69,5 @@
             </MudContainer>
         </MudMainContent>
     </MudLayout>
+</CascadingValue>
 </CascadingValue>

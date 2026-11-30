@@ -43,6 +43,8 @@ public static class AppConstants
         public static readonly string Throw = MudBlazor.Icons.Material.Outlined.ErrorOutline;
         public static readonly string Routes = MudBlazor.Icons.Material.Outlined.RoundaboutLeft;
         public static readonly string Services = MudBlazor.Icons.Material.Outlined.MiscellaneousServices;
+        public static readonly string DarkMode = MudBlazor.Icons.Material.Filled.DarkMode;
+        public static readonly string LightMode = MudBlazor.Icons.Material.Filled.LightMode;
         public static readonly string Logout = MudBlazor.Icons.Material.Outlined.Logout;
         public static readonly string Help = MudBlazor.Icons.Material.Outlined.Help;
 
