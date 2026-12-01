@@ -1,3 +1,6 @@
+# Normalize line endings; Markdown stays LF so edits never show whole-file diffs.
+* text=auto
+*.md text eol=lf
 # .editorconfig requires CRLF for C# files; make every checkout (incl. Linux CI) use it.
 *.cs text eol=crlf
 *.vb text eol=crlf
