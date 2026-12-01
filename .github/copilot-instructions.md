@@ -134,6 +134,13 @@ automatically based on the files being edited:
 - MUST NOT name a functional test class after its containing folder when it doesn't match the page
   it tests — name it after the page.
 
+### Code comments
+- Write no comment unless it is necessary: only to explain a non-obvious *why* (a hidden
+  constraint, workaround, or surprising behavior). Never restate what the code already says.
+- Prefer a short inline `//` comment over a multi-line paragraph.
+- MUST NOT add `<summary>` (or other XML doc) tags to methods, classes, or properties.
+- Don't add comments to code you didn't otherwise change.
+
 ## Development & Review Workflow
 
 Default to one primary pass doing the implementation, writing/updating its own tests, and running

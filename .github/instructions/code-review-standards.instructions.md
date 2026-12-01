@@ -118,3 +118,5 @@ playbook explicitly notes they are **not** enforced by `.editorconfig` or a stan
 - **[Suggested]** Flag large commented-out blocks of a half-built or removed feature left in a
   diff — delete unused code rather than leaving it commented out.
   (docs/03-feature-development-guide.md — "What NOT to do")
+- **[Suggested]** Flag comments that restate the code, multi-line paragraph comments where a short
+  inline `//` would do, and any `<summary>`/XML doc tags on methods. (AGENTS.md "Code comments")
