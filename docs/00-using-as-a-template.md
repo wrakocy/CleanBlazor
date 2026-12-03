@@ -7,7 +7,7 @@ want a working, buildable solution under your own name in one command, instead o
 
 ## Prerequisites
 
-- .NET 10 SDK (`dotnet --version` → `10.x`) — every generated project targets `net10.0`.
+- .NET 11 SDK (`dotnet --version` → `11.x`) — every generated project targets `net11.0`.
 - A local clone of this repo. `dotnet new install` needs a folder path, a `.nupkg`, or a NuGet
   package ID; it does not install directly from a git URL, so clone first.
 
@@ -176,6 +176,6 @@ track of how it was installed.
   above; the scope is "every non-`copyOnly` file," not the `templateFileExtensions` list. If you
   need a file's content to survive verbatim, add it to `template.json`'s `copyOnly` glob or
   `sources.exclude`, not to `templateFileExtensions`.
-- **Generated solution won't restore/build** — check the .NET SDK version (`net10.0` target) and
+- **Generated solution won't restore/build** — check the .NET SDK version (`net11.0` target) and
   that `nuget.config` in the generated output still resolves `nuget.org` (it's copied verbatim;
   if your organization requires a private feed, edit it post-generation).

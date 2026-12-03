@@ -7,7 +7,7 @@ codebase's conventions and its AI-agent guidance.
 
 ## Quickstart: generate a new client solution
 
-Prerequisites: .NET 10 SDK, a clone of this repo.
+Prerequisites: .NET 11 SDK, a clone of this repo.
 
 ```bash
 dotnet new install .

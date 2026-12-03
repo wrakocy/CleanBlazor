@@ -79,6 +79,9 @@ end_of_line = crlf
 # C# Coding Conventions       #
 ###############################
 [*.cs]
+# New .NET 11 Blazor analyzers; their code fix wraps calls in an empty catch
+dotnet_diagnostic.BL0013.severity = suggestion
+dotnet_diagnostic.BL0016.severity = suggestion
 # var preferences
 csharp_style_var_for_built_in_types = true:silent
 csharp_style_var_when_type_is_apparent = true:silent
