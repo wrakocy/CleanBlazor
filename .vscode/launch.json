@@ -6,7 +6,7 @@
       "type": "coreclr",
       "request": "launch",
       "preLaunchTask": "build",
-      "program": "${workspaceFolder}/Wrak.CleanBlazor.Web/bin/Debug/net10.0/Wrak.CleanBlazor.Web.dll",
+      "program": "${workspaceFolder}/Wrak.CleanBlazor.Web/bin/Debug/net11.0/Wrak.CleanBlazor.Web.dll",
       "args": [],
       "cwd": "${workspaceFolder}/Wrak.CleanBlazor.Web",
       "stopAtEntry": false,

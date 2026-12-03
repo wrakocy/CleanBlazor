@@ -62,7 +62,7 @@ from an earlier attempt; don't repeat it. One `UnitTests` project, mirroring
 ## 3. Core project
 
 ```bash
-dotnet new classlib -n <Company>.<Product>.Core -f net10.0
+dotnet new classlib -n <Company>.<Product>.Core -f net11.0
 ```
 - `<Nullable>enable</Nullable>`, `<ImplicitUsings>enable</ImplicitUsings>`.
 - Packages: `MediatR`, `FluentValidation`, `Throw`, `Serilog` (for the static `Log` façade used
@@ -125,7 +125,7 @@ dotnet new classlib -n <Company>.<Product>.Core -f net10.0
 ## 4. Infrastructure project
 
 ```bash
-dotnet new classlib -n <Company>.<Product>.Infrastructure -f net10.0
+dotnet new classlib -n <Company>.<Product>.Infrastructure -f net11.0
 dotnet add <Company>.<Product>.Infrastructure reference <Company>.<Product>.Core
 ```
 - `InfrastructureMarker.cs` (same pattern as `CoreMarker`).
@@ -198,7 +198,7 @@ dotnet add <Company>.<Product>.Infrastructure reference <Company>.<Product>.Core
 ## 5. Web project
 
 ```bash
-dotnet new blazor -n <Company>.<Product>.Web -f net10.0 --interactivity Server --empty
+dotnet new blazor -n <Company>.<Product>.Web -f net11.0 --interactivity Server --empty
 dotnet add <Company>.<Product>.Web reference <Company>.<Product>.Infrastructure
 ```
 - `WebMarker.cs` (same pattern).
@@ -315,13 +315,13 @@ development and `FunctionalTests` never depend on a real identity provider.
 ## 8. Test projects
 
 ```bash
-dotnet new xunit -n <Company>.<Product>.UnitTests -f net10.0
+dotnet new xunit -n <Company>.<Product>.UnitTests -f net11.0
 dotnet add <Company>.<Product>.UnitTests reference <Company>.<Product>.Web
 
-dotnet new xunit -n <Company>.<Product>.IntegrationTests -f net10.0
+dotnet new xunit -n <Company>.<Product>.IntegrationTests -f net11.0
 dotnet add <Company>.<Product>.IntegrationTests reference <Company>.<Product>.UnitTests
 
-dotnet new xunit -n <Company>.<Product>.FunctionalTests -f net10.0
+dotnet new xunit -n <Company>.<Product>.FunctionalTests -f net11.0
 dotnet add <Company>.<Product>.FunctionalTests reference <Company>.<Product>.UnitTests
 dotnet add <Company>.<Product>.FunctionalTests package Microsoft.AspNetCore.Mvc.Testing
 ```

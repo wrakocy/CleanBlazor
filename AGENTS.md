@@ -5,7 +5,7 @@
      below (and copilot-instructions.md to match) and check the persistence-model box once
      decided. -->
 
-Wrak.CleanBlazor is a Blazor Server application (.NET 10) — a starting point for a new
+Wrak.CleanBlazor is a Blazor Server application (.NET 11) — a starting point for a new
 Clean Architecture solution, with no business domain of its own yet. It is built on Clean
 Architecture: `Core` (CQRS use cases via MediatR, models, validators) is depended on by
 `Infrastructure` (repositories and/or external API clients) and `Web` (the Blazor Server UI,
