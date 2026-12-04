@@ -9,7 +9,7 @@
   ],
   "tags": {
     "language": "C#",
-    "type": "project"
+    "type": "solution"
   },
   "identity": "Wrak.CleanBlazor.Template",
   "name": "ASP.NET Core with Blazor and Clean Architecture",
