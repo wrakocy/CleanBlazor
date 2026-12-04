@@ -8,7 +8,7 @@ Wrak.CleanBlazor is a Blazor Server application (.NET 11) — a starting point f
 Clean Architecture solution, with no business domain of its own yet. It is built on Clean
 Architecture: `Core` (CQRS use cases via MediatR, models, validators) is depended on by
 `Infrastructure` (repositories and/or external API clients) and `Web` (the Blazor Server UI,
-wired together with dependency injection). See `docs/` for the full architecture write-up.
+wired together with dependency injection). See `.docs/` for the full architecture write-up.
 
 > Working in Claude Code instead of Visual Studio? This same guidance is mirrored in
 > [AGENTS.md](../AGENTS.md) and [.claude/skills/](../.claude/skills/) — keep both in sync if you

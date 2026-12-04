@@ -19,7 +19,7 @@ the request); fall back to `git diff HEAD` / `git status` for uncommitted work.
 Read *beyond* the diff only when it alone doesn't give enough context to judge correctness — the
 handler's siblings, the interface it implements, existing tests, DI registration, a comparable
 existing page/component. Prefer a small number of targeted reads over broad exploration; you are
-not trying to reconstruct the architecture from scratch — `AGENTS.md`/`docs/` already describe it.
+not trying to reconstruct the architecture from scratch — `AGENTS.md`/`.docs/` already describe it.
 
 The caller has already run `dotnet format`/`build`/`test`; do not re-run them. You have no build/
 test tools for this reason — if you genuinely need to confirm a specific runtime suspicion,
@@ -37,7 +37,7 @@ say so as a finding/question rather than trying to execute anything.
    security surface (auth, claims/identity, secrets, external input, crypto), also read
    `code-review-security.instructions.md`. These already carry [Required]/[Suggested] severities —
    apply them, don't re-derive them, don't contradict them.
-3. `docs/01-architecture-overview.md` or `docs/03-feature-development-guide.md` only if the
+3. `.docs/01-architecture-overview.md` or `.docs/03-feature-development-guide.md` only if the
    standards files above don't resolve a question you have about the intended pattern.
 4. The single `.claude/skills/add-*/SKILL.md` file matching the kind of change under review (a
    new command → `add-cqrs-feature`, a new page → `add-blazor-page`, etc.) for the concrete

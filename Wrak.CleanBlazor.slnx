@@ -7,11 +7,6 @@
     <File Path="global.json" />
     <File Path="nuget.config" />
   </Folder>
-  <Folder Name="/.docs/">
-    <File Path="DomainEvents.png" />
-    <File Path="README.md" />
-    <File Path="SolutionStructure.png" />
-  </Folder>
   <Folder Name="/.github/">
     <File Path=".github/workflows/ci.yml" />
     <File Path=".github/workflows/deploy.yml" />

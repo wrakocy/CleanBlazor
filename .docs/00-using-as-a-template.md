@@ -107,7 +107,7 @@ generating, still do this by hand — the HTML comments already sitting in `AGEN
 - **`.template.config/`** is stripped from every generation, so the new solution is not itself
   reinstallable as a template — that's expected; re-templating a generated solution isn't a
   supported workflow here.
-- Everything under `docs/`, `.claude/skills/`, `.github/instructions/` carries over as
+- Everything under `.docs/`, `.claude/skills/`, `.github/instructions/` carries over as
   general-purpose guidance (with the name already substituted) and needs no edits unless you want
   to prune guidance that doesn't apply to your chosen persistence shape.
 

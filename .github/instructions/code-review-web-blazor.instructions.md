@@ -1,5 +1,5 @@
 ---
-description: PR review rules for the Web project — Blazor Server page/component structure, data-access boundaries, shared-component reuse, state-management consistency, user-facing behavior/accessibility, and component test coverage. Derived from docs/03-feature-development-guide.md §7 and the add-blazor-page skill. See code-review-standards.instructions.md for repo-wide rules.
+description: PR review rules for the Web project — Blazor Server page/component structure, data-access boundaries, shared-component reuse, state-management consistency, user-facing behavior/accessibility, and component test coverage. Derived from .docs/03-feature-development-guide.md §7 and the add-blazor-page skill. See code-review-standards.instructions.md for repo-wide rules.
 applyTo: "*.Web/**/*.razor,*.Web/**/*.cs"
 ---
 
@@ -38,7 +38,7 @@ abstract ideal.
   that logic belongs on the code-behind as a `protected` property or method (see how
   `FiltersTitle`, `ResultsTitle`, and similar computed display strings are exposed as code-behind
   properties in this repo's existing search pages), not embedded in the `.razor` file.
-  (docs/03-feature-development-guide.md §7; `add-blazor-page` skill)
+  (.docs/03-feature-development-guide.md §7; `add-blazor-page` skill)
 
 ## Data-access boundary
 
@@ -55,7 +55,7 @@ abstract ideal.
   `LargeResultSetAlert`, a lookup-backed multiselect instead of the existing list-of-values-backed
   select component) — check `Components/Forms`/`Components/Widgets` (or wherever this repo's
   shared components live) for an existing match before approving a new one.
-  (docs/03-feature-development-guide.md §7)
+  (.docs/03-feature-development-guide.md §7)
 
 ## State-management consistency
 
@@ -63,13 +63,13 @@ abstract ideal.
   working-spinner pattern (`_appState.Working = true` → `await ForceComponentRefreshAsync()` →
   await the call → `_appState.Working = false`) when neighboring pages performing a similar call
   use that pattern — an inconsistent page will not show a loading indicator where users expect
-  one. (docs/03-feature-development-guide.md §7)
+  one. (.docs/03-feature-development-guide.md §7)
 - **[Suggested]** Flag a search/list page that persists or restores its query state through a
   mechanism other than `ILocalStorageService` keyed by a page-specific string constant (e.g.,
   `"orders.search.query"`), restored in `OnAfterRenderAsync(firstRender: true)`, when sibling
-  search pages in the repo use that mechanism. (docs/03-feature-development-guide.md §7)
+  search pages in the repo use that mechanism. (.docs/03-feature-development-guide.md §7)
 - **[Suggested]** Flag a hardcoded breadcrumb, icon, page-size, or input-mask string when an
-  equivalent constant already exists in `AppConstants`. (docs/03-feature-development-guide.md §7)
+  equivalent constant already exists in `AppConstants`. (.docs/03-feature-development-guide.md §7)
 
 ## User-facing behavior and accessibility
 
@@ -111,11 +111,11 @@ There is no separate UI-review agent; UI review is a conditional part of the cod
   logic test. The testing guide accepts either form of coverage for component behavior — this is
   a coverage-gap flag, not a requirement to specifically add bUnit if the repo's established
   pattern for similar components is a plain code-behind logic test instead.
-  (docs/04-testing-guide.md — "Functional tests... don't assert on grid contents or exercise
+  (.docs/04-testing-guide.md — "Functional tests... don't assert on grid contents or exercise
   button clicks/interactivity — that's for component tests (bUnit) or manual/browser
   verification"; `add-blazor-page` skill step 8)
 - **[Required]** Flag a `FunctionalTests` test that asserts on grid contents, simulates button
   clicks, or otherwise exercises component interactivity — functional tests in this repo are
   scoped to "does the route resolve and render," asserting only status code plus visible
   heading/title text. Interactivity belongs in a component test instead.
-  (docs/04-testing-guide.md — "Scope of assertion")
+  (.docs/04-testing-guide.md — "Scope of assertion")

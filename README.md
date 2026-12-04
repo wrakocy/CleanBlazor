@@ -20,7 +20,7 @@ this clone — installing by local path is a live reference, not a snapshot, so 
 
 Full mechanics — exactly what gets renamed vs. what still needs manual editing, updating,
 uninstalling, and troubleshooting — live in
-[docs/00-using-as-a-template.md](docs/00-using-as-a-template.md). Don't guess at any of that from
+[.docs/00-using-as-a-template.md](.docs/00-using-as-a-template.md). Don't guess at any of that from
 this section; that doc is the source of truth and is kept current with how `dotnet new` actually
 behaves against this template.
 
@@ -51,21 +51,21 @@ Web  →  Infrastructure  →  Core
 | `Core` | CQRS use cases (Commands/Queries/Handlers via MediatR), domain events, models, validators, and the interfaces for everything outside Core. No ASP.NET, no EF Core, no UI. |
 | `Infrastructure` | Implements Core's interfaces — repositories (EF Core) and/or external API clients, `AppBus` (the only class allowed to touch `IMediator` directly), cross-cutting filters. |
 | `Web` | The ASP.NET Core host and Blazor Server UI (MudBlazor + Heron MudCalendar). All DI wiring lives in one `DependencyInjectionExtensions.cs`, called in order from `Program.cs`. |
-| `UnitTests` / `IntegrationTests` / `FunctionalTests` | See [docs/04-testing-guide.md](docs/04-testing-guide.md) for what belongs in each. |
+| `UnitTests` / `IntegrationTests` / `FunctionalTests` | See [.docs/04-testing-guide.md](.docs/04-testing-guide.md) for what belongs in each. |
 
 Full write-up, including the two persistence shapes this template supports (external API client,
-EF Core database, or both) and the request-flow diagram: [docs/01-architecture-overview.md](docs/01-architecture-overview.md).
+EF Core database, or both) and the request-flow diagram: [.docs/01-architecture-overview.md](.docs/01-architecture-overview.md).
 
-![Solution Structure Diagram](./SolutionStructure.png)
+![Solution Structure Diagram](./.docs/SolutionStructure.png)
 
 ### Two patterns worth knowing before you build a feature
 
 - **Domain events** decouple a trigger from its handler(s) — useful since a domain entity
   publishing an event typically has no dependencies, while the handler reacting to it can. See
-  [docs/03-feature-development-guide.md](docs/03-feature-development-guide.md) §4 for the
+  [.docs/03-feature-development-guide.md](.docs/03-feature-development-guide.md) §4 for the
   generic shape, or the diagram below for how it flows through a request end-to-end.
 
-  ![Domain Event Sequence Diagram](./DomainEvents.png)
+  ![Domain Event Sequence Diagram](./.docs/DomainEvents.png)
 
 - **Guard clauses**, via the [Throw](https://github.com/amantinband/throw) package
   (`x.ThrowIfNull().Value`), fail fast on invalid input at constructors and the top of every
@@ -74,7 +74,7 @@ EF Core database, or both) and the request-flow diagram: [docs/01-architecture-o
 ## Building out a new feature
 
 Once you've generated a client solution (or are extending this template itself), see
-[docs/03-feature-development-guide.md](docs/03-feature-development-guide.md) for the canonical
+[.docs/03-feature-development-guide.md](.docs/03-feature-development-guide.md) for the canonical
 shape of a new CQRS feature, domain event, validator, persistence integration, and Blazor page —
 or just ask your agent to add one; it already knows these conventions via
 [.claude/skills/](.claude/skills/) / [.github/instructions/](.github/instructions/).
@@ -90,7 +90,7 @@ agent). The Claude Code procedure is spelled out in
 ## Working on this template itself
 
 Not generating a client solution — extending the template's own defaults (a new base class, a
-new skill, a new baseline package)? See [docs/02-bootstrap-guide.md](docs/02-bootstrap-guide.md)
+new skill, a new baseline package)? See [.docs/02-bootstrap-guide.md](.docs/02-bootstrap-guide.md)
 for how the scaffold is built.
 
 Launch it directly via Visual Studio — open the `.slnx` and hit F5/F6; `Web` is already set as the
@@ -141,7 +141,7 @@ run never publishes `drop`.
 
 Deployment is **off by default**: both `deploy` jobs are skipped unless the repository variable
 `DEPLOY_ENABLED` is `true`, so this template and freshly generated projects stay inert. See
-[docs/00-using-as-a-template.md](docs/00-using-as-a-template.md#turning-on-deployments) for the
+[.docs/00-using-as-a-template.md](.docs/00-using-as-a-template.md#turning-on-deployments) for the
 one-time setup.
 
 **Test deploys automatically.** Whenever a CI run of `main` completes, `deploy` starts and

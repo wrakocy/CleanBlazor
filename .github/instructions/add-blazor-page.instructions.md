@@ -10,7 +10,7 @@ applyTo: "*.Web/Components/Pages/**/*.razor,*.Web/Components/Pages/**/*.razor.cs
 > for Claude Code — same guidance, two platforms. If you change one, change the other.
 
 Pages live under `Web/Components/Pages/Areas/<Domain>/...`, each as a `.razor` + `.razor.cs`
-code-behind pair. See `docs/03-feature-development-guide.md` §7. Model a search/list page and a
+code-behind pair. See `.docs/03-feature-development-guide.md` §7. Model a search/list page and a
 detail/edit page after any existing pair in this solution once one exists.
 
 ## Steps

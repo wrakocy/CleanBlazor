@@ -13,7 +13,7 @@ Functional tests in `FunctionalTests` boot the whole app via `WebApplicationFact
 (`CustomWebApplicationFactory`), with every external boundary (API clients, repositories, storage,
 email/SMS) replaced by a mock, and issue real HTTP `GET` requests against page routes. Unlike unit
 tests, these mirror the **Blazor page's own folder structure** in `Web`, not the
-`<Class>_<Method>.cs` naming used for unit tests. See `docs/04-testing-guide.md`.
+`<Class>_<Method>.cs` naming used for unit tests. See `.docs/04-testing-guide.md`.
 
 ## Steps
 

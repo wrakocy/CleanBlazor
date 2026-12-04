@@ -36,7 +36,7 @@ new/changed tests actually pass and aren't reviewing dead code — don't re-run 
    `add-functional-test` `SKILL.md` for the concrete pattern (Moq usage, `Builders/`,
    `<Class>_<Method>.cs` naming, `WebApplicationTestFixtureBase`, etc.) — only the one(s) matching
    the test project(s) actually touched.
-4. `docs/04-testing-guide.md` or `AGENTS.md`'s SHOULD rules only if the above don't resolve a
+4. `.docs/04-testing-guide.md` or `AGENTS.md`'s SHOULD rules only if the above don't resolve a
    question about which test level/shape applies.
 
 ## What to evaluate

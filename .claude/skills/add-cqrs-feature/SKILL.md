@@ -6,7 +6,7 @@ description: Add a new Command or Query use case to Core (e.g. "add a create/upd
 # Add a CQRS Feature
 
 Features live under `Core/<Domain>/Features/<UseCaseName>/`, one folder per use case, each with a
-request type and a handler. See `docs/03-feature-development-guide.md`
+request type and a handler. See `.docs/03-feature-development-guide.md`
 §2–3 for full generic examples.
 
 ## Steps

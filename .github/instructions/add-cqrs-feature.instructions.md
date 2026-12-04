@@ -10,7 +10,7 @@ applyTo: "*.Core/**/Features/**/*.cs"
 > for Claude Code — same guidance, two platforms. If you change one, change the other.
 
 Features live under `Core/<Domain>/Features/<UseCaseName>/`, one folder per use case, each with a
-request type and a handler. See `docs/03-feature-development-guide.md` §2–3 for full generic
+request type and a handler. See `.docs/03-feature-development-guide.md` §2–3 for full generic
 examples.
 
 ## Steps

@@ -11,7 +11,7 @@ applyTo: "*.UnitTests/**/*.cs"
 
 All unit tests live in the single `<Product>.UnitTests` project — never create a second,
 per-source-project unit test project — mirroring the namespace of the code under test:
-`Core/<Domain>/...`, `Infrastructure/...`, `Web/...`. See `docs/04-testing-guide.md`.
+`Core/<Domain>/...`, `Infrastructure/...`, `Web/...`. See `.docs/04-testing-guide.md`.
 
 ## Steps
 

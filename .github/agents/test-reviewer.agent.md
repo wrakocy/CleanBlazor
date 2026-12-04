@@ -40,7 +40,7 @@ new/changed tests compile and pass — don't re-run the whole suite.
    concrete pattern (Moq usage, `Builders/`, `<Class>_<Method>.cs` naming,
    `WebApplicationTestFixtureBase`, etc.) — only the one(s) matching the test project(s) actually
    touched.
-4. `docs/04-testing-guide.md` or `.github/copilot-instructions.md`'s SHOULD rules only if the
+4. `.docs/04-testing-guide.md` or `.github/copilot-instructions.md`'s SHOULD rules only if the
    above don't resolve a question about which test level/shape applies.
 
 ## What to evaluate

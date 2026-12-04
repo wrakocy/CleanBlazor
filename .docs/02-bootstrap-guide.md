@@ -25,7 +25,7 @@ AGENTS.md   (copy from this playbook's AGENTS.md, fill in the placeholders)
 CLAUDE.md   (single line: `@AGENTS.md`)
 ```
 
-`/src/`, `/tests/`, `/.config/`, `/.docs/`, `/.scripts/` exist only as **logical** groupings —
+`/src/`, `/tests/`, `/.config/`, `/.scripts/` exist only as **logical** groupings —
 `.slnx` `<Folder>` entries (or `.sln` solution folders) that organize the Solution Explorer view
 without matching disk. Use them to group the files above the same way this repo's own `.slnx`
 does; don't try to make the physical layout match them; a flat root keeps `applyTo` globs in

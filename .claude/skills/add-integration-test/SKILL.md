@@ -7,7 +7,7 @@ description: Add a test in the solution's IntegrationTests project that exercise
 
 `IntegrationTests` is for the minority of cases where a mock would hide the real risk: byte-level
 file format correctness, a real database round-trip, timing/concurrency behavior a mock can't
-reproduce. See `docs/04-testing-guide.md`. Most behavior should already be
+reproduce. See `.docs/04-testing-guide.md`. Most behavior should already be
 covered by `UnitTests` with mocks — reach for this project only when that's not enough.
 
 ## Steps

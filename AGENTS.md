@@ -9,7 +9,7 @@ Wrak.CleanBlazor is a Blazor Server application (.NET 11) — a starting point f
 Clean Architecture solution, with no business domain of its own yet. It is built on Clean
 Architecture: `Core` (CQRS use cases via MediatR, models, validators) is depended on by
 `Infrastructure` (repositories and/or external API clients) and `Web` (the Blazor Server UI,
-wired together with dependency injection). See [docs/](docs/) for the full architecture write-up.
+wired together with dependency injection). See [.docs/](.docs/) for the full architecture write-up.
 
 > Working in Visual Studio with GitHub Copilot instead of Claude Code? This same guidance is
 > mirrored in [.github/copilot-instructions.md](.github/copilot-instructions.md) and

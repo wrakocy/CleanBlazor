@@ -10,7 +10,7 @@ applyTo: "*.Core/**/Models/**/*Validator.cs"
 > for Claude Code — same guidance, two platforms. If you change one, change the other.
 
 Validators live alongside their model, e.g. `Core/Orders/Models/Order/OrderModelValidator.cs`. See
-`docs/03-feature-development-guide.md` §5.
+`.docs/03-feature-development-guide.md` §5.
 
 ## Steps
 

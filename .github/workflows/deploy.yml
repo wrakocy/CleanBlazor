@@ -6,7 +6,7 @@
 #
 # Inert until a project opts in: every job requires the repository variable DEPLOY_ENABLED to be
 # 'true', so the template repo and freshly generated projects don't produce failing runs.
-# See docs/00-using-as-a-template.md ("Turning on deployments").
+# See .docs/00-using-as-a-template.md ("Turning on deployments").
 #
 # Guards against deploying a bad build:
 #   1. CI only publishes 'drop' after every check passes (see ci.yml).

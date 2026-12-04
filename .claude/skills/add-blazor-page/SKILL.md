@@ -6,7 +6,7 @@ description: Add or modify a Blazor Server page/component under Web/Components/P
 # Add a Blazor Page or Component
 
 Pages live under `Web/Components/Pages/Areas/<Domain>/...`, each as a `.razor` + `.razor.cs`
-code-behind pair. See `docs/03-feature-development-guide.md` §7. Model a
+code-behind pair. See `.docs/03-feature-development-guide.md` §7. Model a
 search/list page and a detail/edit page after any existing pair in this solution once one exists.
 
 ## Steps

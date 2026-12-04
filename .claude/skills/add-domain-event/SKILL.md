@@ -6,7 +6,7 @@ description: Add a domain event and its handler(s) so other parts of the app (ty
 # Add a Domain Event
 
 Events decouple "something changed" from "who needs to react." See
-`docs/03-feature-development-guide.md` §4 for a full generic example.
+`.docs/03-feature-development-guide.md` §4 for a full generic example.
 
 ## Steps
 

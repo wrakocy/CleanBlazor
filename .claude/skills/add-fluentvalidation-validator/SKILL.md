@@ -6,7 +6,7 @@ description: Add or extend a FluentValidation validator for a Core model. Use wh
 # Add a FluentValidation Validator
 
 Validators live alongside their model, e.g. `Core/Orders/Models/Order/OrderModelValidator.cs`. See
-`docs/03-feature-development-guide.md` §5.
+`.docs/03-feature-development-guide.md` §5.
 
 ## Steps
 

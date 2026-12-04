@@ -22,7 +22,7 @@ fall back to uncommitted working-tree changes (`git status` / `git diff HEAD`) o
 Read beyond the diff only when it alone doesn't give enough context — sibling handlers, the
 interface being implemented, existing tests, DI registration, a comparable existing
 page/component. Prefer a few targeted reads over broad exploration; `copilot-instructions.md`/
-`docs/` already document the architecture, so you shouldn't need to reconstruct it.
+`.docs/` already document the architecture, so you shouldn't need to reconstruct it.
 
 Build/test have already been run by whoever asked for this review — don't re-run them yourself;
 use `execute` only for `git` inspection.
@@ -41,7 +41,7 @@ use `execute` only for `git` inspection.
    them. (GitHub's own Copilot Code Review applies these same files automatically once a PR is
    open; invoking this agent gets you the identical standard on demand — before pushing, or on a
    branch that isn't a PR yet.)
-3. `docs/01-architecture-overview.md` or `docs/03-feature-development-guide.md` only if the
+3. `.docs/01-architecture-overview.md` or `.docs/03-feature-development-guide.md` only if the
    standards files above don't resolve a question about the intended pattern.
 4. The single `.github/instructions/add-*.instructions.md` file matching the kind of change under
    review (a new command → `add-cqrs-feature.instructions.md`, a new page →
