@@ -23,8 +23,8 @@ per-source-project unit test project — mirroring the namespace of the code und
 
    public CreateOrderHandler_Handle() => _handler = new(_repo.Object, ...);
    ```
-3. **Use `[Fact]` for a single case, `[Theory]`/`[InlineData]` for parameterized cases.** Follow
-   Arrange/Act/Assert comments for anything non-trivial. Verify both the return value and any
+3. **Use `[Fact]` for a single case, `[Theory]`/`[InlineData]` for parameterized cases.** Don't add
+   Arrange/Act/Assert comments. Verify both the return value and any
    important side-effect calls with `_mock.Verify(..., Times.Once)`.
 4. **Always test the `Throw`-guard path** for public methods that guard their arguments:
    `await Assert.ThrowsAsync<ArgumentNullException>(() => _handler.Handle(null!, ...));`

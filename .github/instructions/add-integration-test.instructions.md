@@ -25,9 +25,7 @@ with mocks — reach for this project only when that's not enough.
        [Fact]
        public void HandlesTrickyDataTypes()
        {
-           // Arrange: build real input data, including edge-case types the format has to handle
-           // Act: call the real service, no mocks
-           // Assert: the real output is well-formed (non-null, non-empty, parses back correctly)
+           // build real edge-case input, call the real service (no mocks), assert the output parses back correctly
        }
    }
    ```
