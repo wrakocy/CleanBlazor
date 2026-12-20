@@ -2,13 +2,13 @@
 
 <!-- This describes the Wrak.CleanBlazor template itself. If you generated a new solution
      from it via `dotnet new blazor-clean -n <Company>.<Product>`, update the name/description
-     below (and AGENTS.md to match) and check the persistence-model box once decided. -->
+     below (and AGENTS.md to match) and fill in the persistence-model section once decided. -->
 
 Wrak.CleanBlazor is a Blazor Server application (.NET 11) — a starting point for a new
-Clean Architecture solution, with no business domain of its own yet. It is built on Clean
-Architecture: `Core` (CQRS use cases via MediatR, models, validators) is depended on by
-`Infrastructure` (repositories and/or external API clients) and `Web` (the Blazor Server UI,
-wired together with dependency injection). See `.docs/` for the full architecture write-up.
+Clean Architecture solution, with no business domain of its own yet. `Core` (CQRS use cases via
+MediatR, models, validators) is depended on by `Infrastructure` (repositories and/or external API
+clients) and `Web` (the Blazor Server UI, wired together with dependency injection). See `.docs/`
+for the full architecture write-up.
 
 > Working in Claude Code instead of Visual Studio? This same guidance is mirrored in
 > [AGENTS.md](../AGENTS.md) and [.claude/skills/](../.claude/skills/) — keep both in sync if you
@@ -16,27 +16,9 @@ wired together with dependency injection). See `.docs/` for the full architectur
 
 ## Persistence model
 
-<!-- Delete the two that don't apply once decided. This single choice determines whether the
-     cache-service pattern below is in play. -->
-- [ ] External API client(s) — `Infrastructure` implements `I<System>Client` interfaces declared
-      in Core.
-- [ ] Database via EF Core — `Infrastructure` implements `I<Entity>Repository` interfaces declared
-      in Core.
-- [ ] Both — decided per domain, not globally.
-
-## CI & Deployment
-
-GitHub Actions around a single long-lived `main` branch (details: README "Branching, CI and
-Deployment"):
-
-- **CI** (`.github/workflows/ci.yml`, job `ci`) runs on push/PR to `main`: stamp `BuildInfo.cs` →
-  restore → `Verify-Package-Versions.ps1` → `dotnet format --verify-no-changes --no-restore` →
-  build → test. Only a passing push to `main` publishes the `drop` artifact.
-- **Deploy** (`.github/workflows/deploy.yml`) never builds. It deploys a CI run's `drop` to Test
-  automatically, or to Test/Production manually, after a `validate` job rejects any run that
-  isn't a successful push to `main`. It is inert unless repo variable `DEPLOY_ENABLED` is `true`.
-  Secrets come from Key Vault at deploy time and become App Service app settings; no secrets or
-  `#{token}#` placeholders belong in any `appsettings*.json`.
+Not yet chosen — decided per domain, not globally. Options: external API client(s)
+(`I<System>Client` declared in Core) and/or EF Core (`I<Entity>Repository` declared in Core),
+both implemented in `Infrastructure`. Replace this section with the chosen option(s).
 
 ## Build & Test
 
@@ -44,7 +26,7 @@ Primary workflow is Visual Studio: open `Wrak.CleanBlazor.slnx` and hit F6 — `
 already the default startup project and every launch profile runs with
 `ASPNETCORE_ENVIRONMENT=Development` — then run tests from Test Explorer (xUnit + Moq).
 
-From the CLI, the full verification ladder (also what CI runs):
+From the CLI, the full verification ladder:
 
 ```bash
 dotnet format Wrak.CleanBlazor.slnx
@@ -54,7 +36,9 @@ dotnet build Wrak.CleanBlazor.slnx
 dotnet test Wrak.CleanBlazor.slnx
 ```
 
-While iterating, scope `dotnet test` to one project/class instead of the whole solution.
+While iterating, scope `dotnet test` to one project/class. CI (`.github/workflows/ci.yml`) runs
+this same ladder; see the README "Branching, CI and Deployment" section for CI/deploy details.
+Deploy never builds, and no secrets or `#{token}#` placeholders belong in any `appsettings*.json`.
 
 ## Project Map
 
@@ -66,28 +50,10 @@ While iterating, scope `dotnet test` to one project/class instead of the whole s
 | `Wrak.CleanBlazor.UnitTests` | xUnit/Moq tests for Core, Infrastructure, and Web, mirroring their namespaces, plus shared test-data `Builders/`. |
 | `Wrak.CleanBlazor.IntegrationTests` / `Wrak.CleanBlazor.FunctionalTests` | Integration tests (real dependencies) and full-stack functional tests (`WebApplicationFactory`). |
 
-## Task-Specific Guidance
-
-Detailed, per-task instructions live in `.github/instructions/*.instructions.md` and apply
-automatically based on the files being edited:
-
-- `add-cqrs-feature.instructions.md` — adding a Command/Query use case to Core.
-- `add-domain-event.instructions.md` — adding a domain event and handler published through
-  `IAppBus`.
-- `add-fluentvalidation-validator.instructions.md` — adding a FluentValidation validator for a
-  Core model.
-- `add-persistence-integration.instructions.md` — adding a new repository (EF Core) or external
-  API integration to Infrastructure.
-- `add-blazor-page.instructions.md` — adding a Blazor page/component under
-  `Components/Pages/Areas`.
-- `add-unit-test.instructions.md` — adding a test in `Wrak.CleanBlazor.UnitTests`.
-- `add-integration-test.instructions.md` — adding a real-dependency test in
-  `Wrak.CleanBlazor.IntegrationTests`.
-- `add-functional-test.instructions.md` — adding a full-stack functional test in
-  `Wrak.CleanBlazor.FunctionalTests`.
-- `code-review-*.instructions.md` — PR review rules for GitHub Copilot Code Review, derived from
-  the same conventions (repo-wide, Core, Infrastructure, Web/Blazor, Tests, and Security). The
-  Security file applies only when a change touches an auth/secrets/input-handling boundary.
+Per-task guidance lives in `.github/instructions/*.instructions.md` and applies automatically
+based on the files being edited (`add-*` for building features and tests, `code-review-*` for
+GitHub Copilot Code Review; the Security file applies only at an auth/secrets/input-handling
+boundary).
 
 ## Load-Bearing Conventions
 
@@ -135,51 +101,23 @@ automatically based on the files being edited:
   it tests — name it after the page.
 
 ### Code comments
-- Write no comment unless it is necessary: only to explain a non-obvious *why* (a hidden
-  constraint, workaround, or surprising behavior). Never restate what the code already says.
-- Prefer a short inline `//` comment over a multi-line paragraph.
-- MUST NOT add `<summary>` (or other XML doc) tags to methods, classes, or properties.
-- Don't add comments to code you didn't otherwise change.
+- Write no comment unless it explains a non-obvious *why* (hidden constraint, workaround,
+  surprising behavior). Never restate the code; prefer one short inline `//`.
+- MUST NOT add `<summary>`/XML doc tags. Don't add comments to code you didn't otherwise change.
 
 ## Development & Review Workflow
 
-Default to one primary pass doing the implementation, writing/updating its own tests, and running
-the deterministic verification ladder above — not reviewing every change with every available
-agent by habit. The `.github/agents/*.agent.md` reviewers are independent-verification steps at
-specific risk boundaries, invoked only when a change actually touches that boundary:
+One primary pass implements, writes/updates its own tests, and runs the Build & Test ladder above.
+The `.github/agents/*.agent.md` reviewers (`code-reviewer`, `test-reviewer`, `security-reviewer`)
+are independent checks invoked only when a change touches their risk boundary — each file says
+when to invoke and when to skip. Review your own diff first; reviewers report findings and edit
+nothing. Re-run only the checks a fix affects.
 
 **Never `git commit`, `git push`, or create/update a pull request without the user's explicit,
-in-the-moment confirmation of that specific action.** Implementing, testing, and locally
-reviewing a change never implies permission to commit or push it — ask, state what you're about
-to commit/push (files or a summary) and to which branch/remote, and wait for a clear yes. This
-applies to every agent working in this repo (primary and specialist alike) and cannot be
-satisfied by an earlier, more general approval.
-
-1. Understand the task and the relevant slice of the architecture; inspect only what the task
-   touches.
-2. Implement the change, writing/updating the tests it needs as you go.
-3. Run the Build & Test ladder above.
-4. Review your own diff before asking for another review.
-5. Invoke only the reviewers this change actually warrants:
-
-   | Reviewer | Invoke when | Skip when |
-   | --- | --- | --- |
-   | `code-reviewer` | Any meaningful implementation change (new/changed use case, handler, component, Infrastructure integration, cross-cutting wiring). Also covers Blazor UI behavior, states, accessibility, and design-system usage when the diff touches `Web` — brief it with the design artifact if one exists | Docs/comment-only edits, a single-constant change, a compiler-verified rename |
-   | `test-reviewer` | Behavior materially changed, or the change carries real regression risk (new/changed handler, validator, domain event, boundary conversion) | No behavior changed and no tests needed changing |
-   | `security-reviewer` | Change touches auth, authorization, claims/identity, secrets/config, sensitive data, externally supplied input, file upload, crypto, or endpoint exposure | Ordinary CRUD with no security boundary crossed |
-
-6. Address the findings you agree with; each reviewer reports independently and edits nothing
-   itself.
-7. Re-run only the deterministic checks affected by the fix. Re-invoke a reviewer only if the fix
-   changed the risk area that reviewer examined.
-8. Ask the user to confirm before committing, then again before pushing, then again before opening
-   the PR — each is its own explicit confirmation, not implied by the previous one. Once opened,
-   existing CI (`.github/workflows/ci.yml`: restore, `Verify-Package-Versions.ps1`,
-   `dotnet format --verify-no-changes`, build, test) and human review apply unchanged — this
-   workflow supplements that pipeline, it doesn't replace it.
-   This repo's CI does not currently run static/security analysis (no SonarQube/CodeQL step
-   configured); if one is added later, it re-verifies what `security-reviewer` already checked, it
-   doesn't substitute for it.
+in-the-moment confirmation of that specific action.** Implementing, testing, and reviewing never
+implies permission. State what you're about to commit/push and to which branch/remote, and wait
+for a clear yes — separately for commit, push, and PR, never implied by an earlier approval. This
+applies to every agent in this repo, primary and specialist alike.
 
 ## Enabling this file
 
