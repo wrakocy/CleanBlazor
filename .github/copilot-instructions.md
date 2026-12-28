@@ -86,10 +86,11 @@ boundary).
   convenience method once a model has any structure.
 - Functional tests SHOULD assert only route success + visible page text, not internal state or
   interactivity.
-- New shared validation rules SHOULD be added as `ValidationExtensions` methods before writing a
-  new inline `.Must(...)` that might duplicate one.
-- The in-memory cache-service pattern (`CacheServiceBase<TSnapshot>`) SHOULD only be introduced for
-  a domain backed by an external API — not for a DB-backed domain reading through a repository.
+- New shared validation rules SHOULD be added as `ValidationExtensions` methods (create the
+  class if it doesn't exist yet) before writing a new inline `.Must(...)` that might duplicate one.
+- The in-memory cache-service pattern (`CacheServiceBase<TSnapshot>`, not included in the
+  template) SHOULD only be introduced for a domain backed by an external API — not for a
+  DB-backed domain reading through a repository.
 
 ### MUST NOT
 - MUST NOT inject `IMediator` outside `AppBus`.

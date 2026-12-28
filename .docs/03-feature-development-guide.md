@@ -149,8 +149,9 @@ Core/Orders/Models/Order/OrderModelValidator.cs
 - Cross-field/collection rules: `.Must(...).WithMessage(...)`, or `.Custom((value, ctx) =>
   ctx.AddFailure(...))` when you need multiple, dynamic messages per item. Use
   `.Cascade(CascadeMode.Stop)` when a later check assumes an earlier one passed.
-- Check `Shared/Extensions/ValidationExtensions.cs` for an existing extension-method rule (e.g.
-  `.MustNotConflict()`) before writing a new inline `.Must(...)` that duplicates one.
+- Shared rules belong in extension methods in `Shared/Extensions/ValidationExtensions.cs`. The
+  template doesn't include this class: check it before writing a new inline `.Must(...)` if it
+  exists, and create it when the first shared rule is needed.
 - No DI registration needed — `AddCoreServices` registers every validator in the Core assembly via
   `AddValidatorsFromAssemblyContaining<CoreMarker>(ServiceLifetime.Transient)`.
 
@@ -178,9 +179,9 @@ Remember the naming direction: `OrderModelConversionService.ToDto(model)` (named
 `OrderDtoConversionService.ToModel(dto)` (also named for its *input*). Handlers call the API
 client only immediately around the boundary — convert to a `Dto` right before the call, convert
 back to a `Model` right after. Register both as `Transient` in `AddCoreServices`. If a domain's
-data is read frequently and the API is slow, add an `I<Domain>CacheService` (see the
-`add-persistence-integration` skill) and have handlers read through it instead of hitting the API
-on every query.
+data is read frequently and the API is slow, add an `I<Domain>CacheService` (its base
+class isn't in the template; see `02-bootstrap-guide.md` §4) and have handlers read through it
+instead of hitting the API on every query.
 
 **[Both]** — apply whichever of the two above matches that particular domain; don't mix DTO
 conversion and repository patterns within a single domain's handlers.

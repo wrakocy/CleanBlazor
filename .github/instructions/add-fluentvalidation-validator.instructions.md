@@ -23,9 +23,9 @@ Validators live alongside their model, e.g. `Core/Orders/Models/Order/OrderModel
 3. **Cross-field/collection rules** use `.Must(...)` with `.WithMessage(...)`, or `.Custom((value,
    ctx) => ctx.AddFailure(...))` for rules that need to report multiple, dynamic error messages
    per item. Use `.Cascade(CascadeMode.Stop)` when a later check assumes an earlier one passed.
-4. **Extension-method rules** (e.g. `.MustNotConflict()`, `.MustBeContinuous()`) are custom
-   FluentValidation extensions defined in `Shared/Extensions/ValidationExtensions.cs` — check
-   there before writing a new inline `.Must(...)` that duplicates one.
+4. **Shared rules** used by more than one validator belong in custom FluentValidation extensions
+   in `Shared/Extensions/ValidationExtensions.cs`. The template doesn't include this class: check
+   it for an existing rule if it exists, and create it when the first shared rule is needed.
 5. **No DI registration needed** — `AddCoreServices` registers every validator in the Core
    assembly automatically via `AddValidatorsFromAssemblyContaining<CoreMarker>(ServiceLifetime.Transient)`.
 6. **Test it** with `FluentValidation.TestHelper`: build a valid model via its `Builder` (see

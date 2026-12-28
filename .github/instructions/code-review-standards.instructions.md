@@ -98,7 +98,7 @@ on its own.
   services without a stated reason — a single domain should not normally be split across both
   persistence shapes. (.docs/01-architecture-overview.md — "Persistence shape")
 - **[Suggested]** Flag a new inline `.Must(...)` FluentValidation rule that duplicates an existing
-  extension method in `Shared/Extensions/ValidationExtensions.cs` — check there first.
+  extension method in `Shared/Extensions/ValidationExtensions.cs` (if that class exists yet).
   (`add-fluentvalidation-validator` skill)
 - **[Suggested]** Flag speculative empty folders/interfaces added ahead of need (e.g., an empty
   `Enums/`/`ValueObjects/` folder, or a repository interface with no handler using it yet).

@@ -57,10 +57,10 @@ section) — check that before flagging a Path A/B mismatch.
 - **[Required]** Flag introduction of the read-side cache-service pattern
   (`I<Domain>CacheService : ICacheService` / `<Domain>CacheService : CacheServiceBase<TSnapshot>`)
   for a domain that isn't backed by a slow/rate-limited external API. (AGENTS.md SHOULD;
-  .docs/01-architecture-overview.md; `add-persistence-integration` skill — "Gotchas")
+  .docs/01-architecture-overview.md)
 - **[Required]** Flag a new `I<Domain>CacheService` implementation registered as anything other
   than `Singleton` — cache services are shared across every Blazor circuit and must never be
-  `Scoped`/`Transient`. (AGENTS.md MUST; `add-persistence-integration` skill)
+  `Scoped`/`Transient`. (AGENTS.md MUST; .docs/02-bootstrap-guide.md §4)
 - **[Suggested]** Flag a new cache service that isn't wired into the app's cache-initialization
   step (called once from `Program.cs` after `app.Build()`), which would leave it empty until its
   first timer tick instead of populated before the app starts serving traffic.
